@@ -31,5 +31,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: minecolonies-spear-compat
-          path: build/libs/*publish*.jar
+          path: build/**/*.jar
           if-no-files-found: error
