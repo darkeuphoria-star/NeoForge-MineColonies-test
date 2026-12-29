@@ -1,0 +1,35 @@
+name: Build MineColonies spear compatibility
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Apply spear patch
+        run: python3 MineColonies_SpearCompat_GitHub/tools/patch_spear.py
+
+      - name: Build mod
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon publishJar
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: minecolonies-spear-compat
+          path: build/libs/*publish*.jar
+          if-no-files-found: error
